@@ -1,0 +1,92 @@
+{
+  "name": "cypress-e2e-bdd-framework",
+  "version": "1.0.0",
+  "description": "Enterprise-grade E2E Test Framework - Comprehensive end-to-end testing with Cypress and BDD support for multi-application testing",
+  "author": "Shanaka Fernando",
+  "license": "MIT",
+  "type": "commonjs",
+  "keywords": [
+    "cypress",
+    "e2e",
+    "testing",
+    "bdd",
+    "cucumber",
+    "automation",
+    "ui-testing",
+    "typescript",
+    "test-framework",
+    "allure"
+  ],
+  "scripts": {
+    "test": "NODE_ENV=test cypress run --env tags=@smoke",
+    "test:all": "NODE_ENV=test cypress run",
+    "test:smoke": "NODE_ENV=test cypress run --env tags=@smoke",
+    "test:regression": "NODE_ENV=test cypress run --env tags=@regression",
+    "test:webapp:ui": "NODE_ENV=test cypress run --spec 'cypress/e2e/webapp/ui/**/*.cy.ts'",
+    "test:webapp:api": "NODE_ENV=test cypress run --spec 'cypress/e2e/webapp/api/**/*.cy.ts'",
+    "test:adminapp:ui": "NODE_ENV=test cypress run --spec 'cypress/e2e/adminapp/ui/**/*.cy.ts'",
+    "test:adminapp:api": "NODE_ENV=test cypress run --spec 'cypress/e2e/adminapp/api/**/*.cy.ts'",
+    "test:cross-app": "NODE_ENV=test cypress run --spec 'cypress/e2e/cross-app/**/*.cy.ts'",
+    "test:headed": "NODE_ENV=test cypress run --headed",
+    "test:chrome": "NODE_ENV=test cypress run --browser chrome",
+    "test:firefox": "NODE_ENV=test cypress run --browser firefox",
+    "test:edge": "NODE_ENV=test cypress run --browser edge",
+    "test:bdd": "NODE_ENV=test cypress run --spec 'cypress/features/**/*.feature'",
+    "test:bdd:webapp": "NODE_ENV=test cypress run --spec 'cypress/features/webapp/**/*.feature'",
+    "test:bdd:adminapp": "NODE_ENV=test cypress run --spec 'cypress/features/adminapp/**/*.feature'",
+    "cy:open": "cypress open",
+    "cy:open:bdd": "cypress open --e2e --spec 'cypress/features/**/*.feature'",
+    "lint": "eslint . --ext .ts,.js",
+    "lint:fix": "eslint . --ext .ts,.js --fix",
+    "format": "prettier --write \"**/*.{ts,js,json,md}\"",
+    "type-check": "tsc --noEmit",
+    "ci:test": "NODE_ENV=test cypress run --env tags=@smoke --browser chrome",
+    "ci:full": "NODE_ENV=test cypress run --browser chrome",
+    "dev:test": "NODE_ENV=development cypress run --env tags=@smoke",
+    "staging:test": "NODE_ENV=staging cypress run --env tags=@smoke,@regression",
+    "allure:generate": "allure generate allure-results --clean -o allure-report",
+    "allure:open": "allure open allure-report",
+    "allure:serve": "allure serve allure-results",
+    "allure:clean": "rm -rf allure-results allure-report",
+    "report:open": "open reports/cypress/html/index.html",
+    "clean": "rm -rf cypress/screenshots cypress/videos reports allure-results allure-report",
+    "postinstall": "cypress install"
+  },
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^21.0.2",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.3",
+    "@types/node": "^20.17.10",
+    "@typescript-eslint/eslint-plugin": "^8.19.1",
+    "@typescript-eslint/parser": "^8.19.1",
+    "allure-commandline": "^2.32.1",
+    "allure-cypress": "^3.0.8",
+    "cypress": "^13.16.1",
+    "dotenv": "^17.2.0",
+    "eslint": "^8.57.1",
+    "eslint-plugin-cypress": "^4.1.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/cypress-e2e-bdd-framework.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/cypress-e2e-bdd-framework/issues"
+  },
+  "homepage": "https://github.com/yourusername/cypress-e2e-bdd-framework#readme",
+  "cypress-cucumber-preprocessor": {
+    "stepDefinitions": [
+      "cypress/features/steps/**/*.ts"
+    ],
+    "filterSpecsMixedMode": {
+      "enabled": true
+    },
+    "omitFiltered": true
+  }
+}
+

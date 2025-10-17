@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "strict": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "types": ["cypress", "node"],
+    "typeRoots": ["./node_modules/@types"],
+    "outDir": "dist",
+    "baseUrl": ".",
+    "paths": {
+      "@config/*": ["config/*"],
+      "@support/*": ["cypress/support/*"],
+      "@pages/*": ["cypress/support/pages/*"],
+      "@helpers/*": ["cypress/support/helpers/*"],
+      "@components/*": ["cypress/support/components/*"]
+    }
+  },
+  "include": [
+    "cypress/**/*.ts",
+    "config/**/*.ts",
+    "cypress.config.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "reports",
+    "allure-results",
+    "allure-report"
+  ]
+}
+

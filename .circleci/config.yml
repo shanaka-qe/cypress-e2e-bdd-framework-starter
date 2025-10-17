@@ -1,0 +1,196 @@
+# CircleCI Configuration
+# Cypress E2E BDD Framework CI/CD Pipeline
+
+version: 2.1
+
+# Define reusable executors
+executors:
+  cypress-executor:
+    docker:
+      - image: cypress/browsers:node18.12.0-chrome107
+    working_directory: ~/project
+
+# Define reusable commands
+commands:
+  setup-dependencies:
+    description: "Install dependencies using pnpm"
+    steps:
+      - run:
+          name: Install pnpm
+          command: npm install -g pnpm
+      - restore_cache:
+          keys:
+            - pnpm-packages-{{ checksum "package.json" }}
+            - pnpm-packages-
+      - run:
+          name: Install dependencies
+          command: pnpm install --frozen-lockfile
+      - save_cache:
+          key: pnpm-packages-{{ checksum "package.json" }}
+          paths:
+            - node_modules
+
+  run-cypress-tests:
+    description: "Run Cypress tests"
+    parameters:
+      spec:
+        type: string
+        default: ""
+      tags:
+        type: string
+        default: ""
+    steps:
+      - run:
+          name: Run Cypress tests
+          command: |
+            if [ "<< parameters.spec >>" != "" ]; then
+              NODE_ENV=test pnpm cypress run --spec << parameters.spec >>
+            elif [ "<< parameters.tags >>" != "" ]; then
+              NODE_ENV=test pnpm cypress run --env tags=<< parameters.tags >>
+            else
+              NODE_ENV=test pnpm cypress run
+            fi
+      - store_test_results:
+          path: reports
+      - store_artifacts:
+          path: cypress/screenshots
+      - store_artifacts:
+          path: cypress/videos
+      - store_artifacts:
+          path: allure-results
+      - store_artifacts:
+          path: reports
+
+# Define jobs
+jobs:
+  setup:
+    executor: cypress-executor
+    steps:
+      - checkout
+      - setup-dependencies
+      - run:
+          name: Verify Cypress
+          command: pnpm cypress verify
+
+  lint:
+    executor: cypress-executor
+    steps:
+      - checkout
+      - setup-dependencies
+      - run:
+          name: Run ESLint
+          command: pnpm lint
+      - run:
+          name: TypeScript type check
+          command: pnpm type-check
+
+  smoke-tests:
+    executor: cypress-executor
+    steps:
+      - checkout
+      - setup-dependencies
+      - run-cypress-tests:
+          tags: "@smoke"
+
+  regression-tests:
+    executor: cypress-executor
+    parallelism: 4
+    steps:
+      - checkout
+      - setup-dependencies
+      - run-cypress-tests:
+          tags: "@regression"
+
+  webapp-ui-tests:
+    executor: cypress-executor
+    steps:
+      - checkout
+      - setup-dependencies
+      - run-cypress-tests:
+          spec: "cypress/e2e/webapp/ui/**/*.cy.ts"
+
+  webapp-api-tests:
+    executor: cypress-executor
+    steps:
+      - checkout
+      - setup-dependencies
+      - run-cypress-tests:
+          spec: "cypress/e2e/webapp/api/**/*.cy.ts"
+
+  bdd-tests:
+    executor: cypress-executor
+    steps:
+      - checkout
+      - setup-dependencies
+      - run-cypress-tests:
+          spec: "cypress/features/**/*.feature"
+
+  generate-allure-report:
+    executor: cypress-executor
+    steps:
+      - checkout
+      - attach_workspace:
+          at: ~/project
+      - run:
+          name: Install Allure
+          command: |
+            curl -o allure-2.32.1.tgz -Ls https://github.com/allure-framework/allure2/releases/download/2.32.1/allure-2.32.1.tgz
+            tar -zxvf allure-2.32.1.tgz
+      - run:
+          name: Generate Allure Report
+          command: |
+            ./allure-2.32.1/bin/allure generate allure-results --clean -o allure-report
+      - store_artifacts:
+          path: allure-report
+
+# Define workflows
+workflows:
+  version: 2
+  test-workflow:
+    jobs:
+      - setup
+      - lint:
+          requires:
+            - setup
+      - smoke-tests:
+          requires:
+            - lint
+      - webapp-ui-tests:
+          requires:
+            - smoke-tests
+      - webapp-api-tests:
+          requires:
+            - smoke-tests
+      - bdd-tests:
+          requires:
+            - smoke-tests
+      - regression-tests:
+          requires:
+            - smoke-tests
+          filters:
+            branches:
+              only:
+                - main
+                - develop
+      - generate-allure-report:
+          requires:
+            - regression-tests
+          filters:
+            branches:
+              only:
+                - main
+
+  nightly-tests:
+    triggers:
+      - schedule:
+          cron: "0 2 * * *"
+          filters:
+            branches:
+              only:
+                - main
+    jobs:
+      - setup
+      - regression-tests:
+          requires:
+            - setup
+

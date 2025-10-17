@@ -1,0 +1,33 @@
+{
+  "name": "Test User",
+  "email": "test@example.com",
+  "users": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "email": "john@example.com",
+      "role": "admin"
+    },
+    {
+      "id": 2,
+      "name": "Jane Smith",
+      "email": "jane@example.com",
+      "role": "user"
+    }
+  ],
+  "documents": [
+    {
+      "id": 1,
+      "title": "Sample Document",
+      "type": "pdf",
+      "size": "1.5MB"
+    },
+    {
+      "id": 2,
+      "title": "Test Report",
+      "type": "docx",
+      "size": "2.3MB"
+    }
+  ]
+}
+

@@ -313,9 +313,9 @@ rm -rf cypress/support/pages/adminapp
 
 ## 📧 Support
 
-- 📖 [Full Documentation](documentation/)
-- 🎓 [Getting Started Guide](GETTING_STARTED.md)
-- 🤝 [Contributing Guide](CONTRIBUTING.md)
+- 📖 [Full Documentation](./)
+- 🎓 [Getting Started Guide](getting-started.md)
+- 🤝 [Contributing Guide](../CONTRIBUTING.md)
 - 💬 [GitHub Discussions](https://github.com/yourusername/cypress-e2e-bdd-framework/discussions)
 - 🐛 [GitHub Issues](https://github.com/yourusername/cypress-e2e-bdd-framework/issues)
 

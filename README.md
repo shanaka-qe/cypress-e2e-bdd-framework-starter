@@ -158,7 +158,7 @@ Legend:
 
 ## ⚠️ Important Note
 
-**This is a reference architecture and starter template**, not a complete application. The example test files demonstrate patterns and structure but require your application implementation to run. See [SETUP.md](SETUP.md) for details on adapting this template for your project.
+**This is a reference architecture and starter template**, not a complete application. The example test files demonstrate patterns and structure but require your application implementation to run. See [Setup Guide](documentation/setup.md) for details on adapting this template for your project.
 
 ## 📋 Prerequisites
 
@@ -169,9 +169,9 @@ Legend:
 
 ## 🚀 Quick Start
 
-> 💡 **New to this framework?** Check out our [Getting Started Guide](GETTING_STARTED.md) for a detailed walkthrough!
+> 💡 **New to this framework?** Check out our [Getting Started Guide](documentation/getting-started.md) for a detailed walkthrough!
 > 
-> 📘 **Setting up for your project?** See [SETUP.md](SETUP.md) for important information about using this template.
+> 📘 **Setting up for your project?** See [Setup Guide](documentation/setup.md) for important information about using this template.
 
 ### 1. Clone the Repository
 
@@ -463,7 +463,7 @@ Comprehensive documentation is available in the `/documentation` folder:
 
 | I want to... | Read this |
 |-------------|-----------|
-| Set up the framework | [Getting Started Guide](GETTING_STARTED.md) |
+| Set up the framework | [Getting Started Guide](documentation/getting-started.md) |
 | Run tests | [Test Execution Guide](documentation/test-execution.md) |
 | Write BDD features | [BDD Testing Guide](documentation/bdd-testing.md) |
 | Set up CI/CD | [CI/CD Setup Guide](documentation/ci-cd-setup.md) |
@@ -499,8 +499,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📚 Additional Resources
 
-- 📖 [Getting Started Guide](GETTING_STARTED.md) - Quick setup in 10 minutes
-- 🛠️ [Setup Guide](SETUP.md) - Adapting for your project
+- 📖 [Getting Started Guide](documentation/getting-started.md) - Quick setup in 10 minutes
+- 🛠️ [Setup Guide](documentation/setup.md) - Adapting for your project
 - 🤝 [Contributing Guide](CONTRIBUTING.md) - How to contribute
 - 📂 [Full Documentation](documentation/) - Comprehensive guides
 - 🐛 [Troubleshooting](documentation/troubleshooting.md) - Common issues and solutions

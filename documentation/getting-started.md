@@ -21,8 +21,8 @@ pnpm --version
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/cypress-e2e-bdd-framework.git
-cd cypress-e2e-bdd-framework
+git clone https://github.com/shanaka-qe/cypress-e2e-bdd-framework-starter.git
+cd cypress-e2e-bdd-framework-starter
 
 # Install dependencies
 pnpm install
@@ -379,8 +379,8 @@ lsof -ti:3001 | xargs kill -9
 
 - 📚 **[Full Documentation](./)** - Comprehensive guides
 - 🐛 **[Troubleshooting Guide](troubleshooting.md)** - Common issues
-- 💬 **[GitHub Discussions](https://github.com/yourusername/cypress-e2e-bdd-framework/discussions)** - Ask questions
-- 🎯 **[GitHub Issues](https://github.com/yourusername/cypress-e2e-bdd-framework/issues)** - Report bugs
+- 💬 **[GitHub Discussions](https://github.com/shanaka-qe/cypress-e2e-bdd-framework-starter/discussions)** - Ask questions
+- 🎯 **[GitHub Issues](https://github.com/shanaka-qe/cypress-e2e-bdd-framework-starter/issues)** - Report bugs
 
 ### Community
 
@@ -402,5 +402,5 @@ Now that you're set up, you can:
 
 ---
 
-**Need more help?** Check out our [comprehensive documentation](./) or join our [community discussions](https://github.com/yourusername/cypress-e2e-bdd-framework/discussions).
+**Need more help?** Check out our [comprehensive documentation](./) or join our [community discussions](https://github.com/shanaka-qe/cypress-e2e-bdd-framework-starter/discussions).
 

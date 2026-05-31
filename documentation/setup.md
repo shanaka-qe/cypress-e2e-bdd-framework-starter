@@ -39,7 +39,7 @@ The template includes example test files that reference application implementati
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/yourusername/cypress-e2e-bdd-framework.git
+git clone https://github.com/shanaka-qe/cypress-e2e-bdd-framework-starter.git
 cd cypress-e2e-bdd-framework
 
 # 2. Install dependencies
@@ -114,7 +114,7 @@ The template requires these core dependencies (already in package.json):
 ```json
 {
   "@badeball/cypress-cucumber-preprocessor": "^21.0.2",
-  "allure-cypress": "^3.0.8",
+  "@shelex/cypress-allure-plugin": "^2.41.2",
   "cypress": "^13.16.1",
   "typescript": "^5.8.3"
 }
@@ -316,8 +316,8 @@ rm -rf cypress/support/pages/adminapp
 - 📖 [Full Documentation](./)
 - 🎓 [Getting Started Guide](getting-started.md)
 - 🤝 [Contributing Guide](../CONTRIBUTING.md)
-- 💬 [GitHub Discussions](https://github.com/yourusername/cypress-e2e-bdd-framework/discussions)
-- 🐛 [GitHub Issues](https://github.com/yourusername/cypress-e2e-bdd-framework/issues)
+- 💬 [GitHub Discussions](https://github.com/shanaka-qe/cypress-e2e-bdd-framework-starter/discussions)
+- 🐛 [GitHub Issues](https://github.com/shanaka-qe/cypress-e2e-bdd-framework-starter/issues)
 
 ---
 

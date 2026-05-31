@@ -176,8 +176,8 @@ Legend:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/yourusername/cypress-e2e-bdd-framework.git
-cd cypress-e2e-bdd-framework
+git clone https://github.com/shanaka-qe/cypress-e2e-bdd-framework-starter.git
+cd cypress-e2e-bdd-framework-starter
 ```
 
 ### 2. Install Dependencies
@@ -215,85 +215,90 @@ pnpm test:adminapp:api
 ## 📁 Project Structure
 
 ```
-cypress-e2e-bdd-framework/
-├── 📁 .circleci/              # CircleCI CI/CD Pipeline
+cypress-e2e-bdd-framework-starter/
+├── 📁 .circleci/                       # CircleCI CI/CD Pipeline
 │   └── config.yml
 │
-├── 📁 .github/workflows/      # GitHub Actions Pipelines
-│   ├── pr-tests.yml           # Pull request tests
-│   ├── main-tests.yml         # Main branch tests
-│   ├── scheduled-tests.yml    # Scheduled regression
-│   └── dependency-update.yml  # Weekly updates
+├── 📁 .github/workflows/               # GitHub Actions Pipelines (disabled by default)
+│   ├── pr-tests.yml.disabled           # Pull request tests
+│   ├── main-tests.yml.disabled         # Main branch tests
+│   ├── scheduled-tests.yml.disabled    # Scheduled regression
+│   └── dependency-update.yml.disabled  # Weekly updates
 │
-├── 📁 config/                 # Test Configuration
-│   ├── applications/          # App-specific configs
+├── 📁 config/                          # Test Configuration
+│   ├── applications/                   # App-specific configs
 │   │   ├── webapp.config.ts
 │   │   ├── adminapp.config.ts
 │   │   ├── mcp-server.config.ts
 │   │   └── shared.config.ts
-│   ├── environments/          # Environment configs
-│   │   ├── dev.config.ts
-│   │   ├── staging.config.ts
-│   │   └── prod.config.ts
-│   └── cypress.config.ts      # Main Cypress config
+│   └── environments/                   # Environment configs
+│       ├── dev.config.ts
+│       ├── staging.config.ts
+│       └── prod.config.ts
 │
-├── 📁 cypress/                # Cypress Tests & Support
-│   ├── e2e/                   # Traditional Cypress Tests
-│   │   ├── webapp/            # WebApp tests
+├── 📁 cypress/                         # Cypress Tests & Support
+│   ├── e2e/                            # Traditional Cypress Tests
+│   │   ├── webapp/                     # WebApp tests
 │   │   │   ├── ui/
-│   │   │   ├── api/
-│   │   │   └── integration/
-│   │   ├── adminapp/          # AdminApp tests
-│   │   └── cross-app/         # Cross-app tests
+│   │   │   │   └── smoke.cy.ts
+│   │   │   └── api/
+│   │   │       └── health-check.cy.ts
+│   │   └── adminapp/                   # AdminApp tests
+│   │       └── ui/
+│   │           └── dashboard.cy.ts
 │   │
-│   ├── features/              # BDD Feature Files (Gherkin)
-│   │   ├── webapp/            # WebApp scenarios
-│   │   ├── adminapp/          # AdminApp scenarios
-│   │   └── steps/             # Step definitions
-│   │       ├── shared/
-│   │       ├── webapp/
-│   │       └── adminapp/
+│   ├── features/                       # BDD Feature Files (Gherkin)
+│   │   ├── webapp/                     # WebApp scenarios
+│   │   │   └── navigation.feature
+│   │   └── steps/                      # Step definitions
+│   │       └── shared/
+│   │           └── common-steps.ts
 │   │
-│   ├── support/               # Support Files
-│   │   ├── commands.ts        # Custom commands
-│   │   ├── e2e.ts             # Global hooks
-│   │   ├── pages/             # Page objects
+│   ├── support/                        # Support Files
+│   │   ├── commands.ts                 # Custom commands
+│   │   ├── e2e.ts                      # Global hooks
+│   │   ├── pages/                      # Page objects
 │   │   │   ├── BasePage.ts
 │   │   │   ├── webapp/
+│   │   │   │   ├── HomePage.ts
+│   │   │   │   └── DocumentHubPage.ts
 │   │   │   └── adminapp/
-│   │   ├── helpers/           # Helper functions
+│   │   │       └── DashboardPage.ts
+│   │   ├── helpers/                    # Helper functions
 │   │   │   ├── NavigationHelper.ts
 │   │   │   ├── ApiHelper.ts
 │   │   │   └── AuthenticationHelper.ts
-│   │   ├── components/        # Reusable components
+│   │   ├── components/                 # Reusable components
 │   │   │   ├── HeaderComponent.ts
 │   │   │   ├── SidebarComponent.ts
 │   │   │   └── ModalComponent.ts
-│   │   └── config/            # Config manager
+│   │   └── config/                     # Config manager
+│   │       ├── ConfigManager.ts
+│   │       └── index.ts
 │   │
-│   └── fixtures/              # Test data
+│   └── fixtures/                       # Test data
+│       └── example.json
 │
-├── 📁 documentation/          # Comprehensive Documentation
-│   ├── configuration-guide.md # Setup & config
-│   ├── test-execution.md      # Running tests
-│   ├── bdd-testing.md         # BDD guide
-│   ├── ci-cd-setup.md         # CI/CD setup
-│   ├── development-workflow.md# Best practices
-│   └── troubleshooting.md     # Debugging
+├── 📁 documentation/                   # Comprehensive Documentation
+│   ├── getting-started.md              # Quick start
+│   ├── setup.md                        # Template setup
+│   ├── configuration-guide.md          # Setup & config
+│   ├── test-execution.md               # Running tests
+│   ├── bdd-testing.md                  # BDD guide
+│   ├── templates.md                    # Code templates
+│   ├── ci-cd-setup.md                  # CI/CD setup
+│   ├── development-workflow.md         # Best practices
+│   └── troubleshooting.md              # Debugging
 │
-├── 📁 reports/                # Test Reports
-│   ├── allure-results/
-│   ├── allure-report/
-│   └── cypress/
-│
-├── 📄 .circleci/config.yml    # CircleCI pipeline
-├── 📄 Jenkinsfile             # Jenkins pipeline
-├── 📄 env.example             # Environment template
-├── 📄 package.json            # Dependencies & scripts
-├── 📄 tsconfig.json           # TypeScript config
-├── 📄 .eslintrc.js            # ESLint config
-└── 📄 cypress.config.ts       # Main Cypress config
+├── 📄 Jenkinsfile                      # Jenkins pipeline
+├── 📄 env.example                      # Environment template
+├── 📄 package.json                     # Dependencies & scripts
+├── 📄 tsconfig.json                    # TypeScript config
+├── 📄 .eslintrc.js                     # ESLint config
+└── 📄 cypress.config.ts                # Main Cypress config
 ```
+
+> **Note:** Test reports (`allure-results/`, `allure-report/`, `cypress/screenshots`, `cypress/videos`) are generated at runtime and are not committed to the repository.
 
 ### Key Folders
 
@@ -507,10 +512,10 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📞 Support
 
-- 📧 **Email**: your-qa-team@example.com
+- 📧 **Contact**: [GitHub Issues](https://github.com/shanaka-qe/cypress-e2e-bdd-framework-starter/issues)
 - 📚 **Documentation**: `/documentation/`
-- 🐛 **Issues**: [GitHub Issues](https://github.com/yourusername/cypress-e2e-bdd-framework/issues)
-- 💬 **Discussions**: [GitHub Discussions](https://github.com/yourusername/cypress-e2e-bdd-framework/discussions)
+- 🐛 **Issues**: [GitHub Issues](https://github.com/shanaka-qe/cypress-e2e-bdd-framework-starter/issues)
+- 💬 **Discussions**: [GitHub Discussions](https://github.com/shanaka-qe/cypress-e2e-bdd-framework-starter/discussions)
 
 ---
 

@@ -24,7 +24,7 @@ The framework includes pre-configured CI/CD pipelines for:
    git add .
    git commit -m "Initial commit"
    git branch -M main
-   git remote add origin https://github.com/yourusername/your-repo.git
+   git remote add origin https://github.com/shanaka-qe/cypress-e2e-bdd-framework-starter.git
    git push -u origin main
    ```
 
@@ -49,7 +49,7 @@ Allure reports are automatically generated and deployed to GitHub Pages:
 
 1. Enable GitHub Pages in repository settings
 2. Set source to `gh-pages` branch
-3. Access reports at: `https://yourusername.github.io/your-repo/`
+3. Access reports at: `https://shanaka-qe.github.io/cypress-e2e-bdd-framework-starter/`
 
 ## CircleCI
 

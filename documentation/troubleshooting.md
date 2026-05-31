@@ -242,7 +242,7 @@ sh 'which pnpm'
 # 1. Check allure-results exists
 ls -la allure-results/
 
-# 2. Verify allure-cypress plugin
+# 2. Verify @shelex/cypress-allure-plugin is imported
 # In cypress/support/e2e.ts:
 import '@shelex/cypress-allure-plugin';
 

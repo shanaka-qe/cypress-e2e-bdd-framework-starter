@@ -6,8 +6,8 @@
 
 ```bash
 # Clone repository
-git clone https://github.com/yourusername/cypress-e2e-bdd-framework.git
-cd cypress-e2e-bdd-framework
+git clone https://github.com/shanaka-qe/cypress-e2e-bdd-framework-starter.git
+cd cypress-e2e-bdd-framework-starter
 
 # Install dependencies
 pnpm install

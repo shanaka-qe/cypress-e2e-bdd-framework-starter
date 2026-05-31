@@ -80,8 +80,8 @@ Documentation improvements are always welcome! This includes:
 
 ```bash
 # 1. Fork and clone the repository
-git clone https://github.com/YOUR_USERNAME/cypress-e2e-bdd-framework.git
-cd cypress-e2e-bdd-framework
+git clone https://github.com/YOUR_USERNAME/cypress-e2e-bdd-framework-starter.git
+cd cypress-e2e-bdd-framework-starter
 
 # 2. Install dependencies
 pnpm install
@@ -318,7 +318,7 @@ git commit -m "refactor(pages): improve base page structure"
 git commit -m "feat(reporting): add Allure report integration
 
 Integrate Allure reporting for better test visualization
-- Add allure-cypress plugin
+- Add @shelex/cypress-allure-plugin
 - Configure report generation
 - Update CI/CD to publish reports
 
@@ -395,7 +395,7 @@ describe('Feature Name', () => {
 
 Feel free to:
 - Open an issue with the `question` label
-- Start a discussion in [GitHub Discussions](https://github.com/yourusername/cypress-e2e-bdd-framework/discussions)
+- Start a discussion in [GitHub Discussions](https://github.com/shanaka-qe/cypress-e2e-bdd-framework-starter/discussions)
 - Reach out to maintainers
 
 ## Recognition

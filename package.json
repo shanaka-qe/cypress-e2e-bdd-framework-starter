@@ -55,11 +55,11 @@
   "devDependencies": {
     "@badeball/cypress-cucumber-preprocessor": "^21.0.2",
     "@bahmutov/cypress-esbuild-preprocessor": "^2.2.3",
+    "@shelex/cypress-allure-plugin": "^2.41.2",
     "@types/node": "^20.17.10",
     "@typescript-eslint/eslint-plugin": "^8.19.1",
     "@typescript-eslint/parser": "^8.19.1",
     "allure-commandline": "^2.32.1",
-    "allure-cypress": "^3.0.8",
     "cypress": "^13.16.1",
     "dotenv": "^17.2.0",
     "eslint": "^8.57.1",
@@ -73,12 +73,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/yourusername/cypress-e2e-bdd-framework.git"
+    "url": "https://github.com/shanaka-qe/cypress-e2e-bdd-framework-starter.git"
   },
   "bugs": {
-    "url": "https://github.com/yourusername/cypress-e2e-bdd-framework/issues"
+    "url": "https://github.com/shanaka-qe/cypress-e2e-bdd-framework-starter/issues"
   },
-  "homepage": "https://github.com/yourusername/cypress-e2e-bdd-framework#readme",
+  "homepage": "https://github.com/shanaka-qe/cypress-e2e-bdd-framework-starter#readme",
   "cypress-cucumber-preprocessor": {
     "stepDefinitions": [
       "cypress/features/steps/**/*.ts"
